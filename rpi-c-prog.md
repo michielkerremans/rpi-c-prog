@@ -122,7 +122,9 @@ return sched_setscheduler (0, SCHED_RR, &sched);
 - All GPIO pins are grouped in 32-bit registers.
 - Every register holds 10 pins.
 - Every pin has 3 bits.
-- Register bits are numbered from **right to left**.
+- Register bits are numbered **0 - 31** from **right to left**.
+  - `[31][30][29][28]...[3][2][1][0]`
+  - `reg_addr = 1 << n` sets the nth bit in the register to `1`.
 
 #### Input mode
 
@@ -213,4 +215,23 @@ GPIO_SET = 1 << 17;
 - `1 << 17` sets the bit for GPIO pin 17, turning it on.
 
 #### GPIO clear
+
+```c
+#define GPIO_CLR 	*(gpio.addr + 10) // clears bits which are 1 ignores bits which are 0
+GPIO_CLR = 1 << 17;
+```
+
+- `gpio.addr + 10` is the address of the **GPIO clear register**.
+- `1 << 17` sets the bit for GPIO pin 17, turning it off.
+
+#### GPIO read
+
+```c
+#define GPIO_READ(g) 	*(gpio.addr + 13) &= (1<<(g))
+int value = GPIO_READ(17) >> 17;
+```
+- `gpio.addr + 13` is the address of the **GPIO level register**.
+- `1 << g` creates a mask for pin `g`.
+- `&= (1 << g)` masks the level register to isolate the bit for pin `g`.
+- `>> 17` shifts the result to the right by 17 bits, which gives `1` if pin 17 is high, `0` if pin 17 is low.
 
