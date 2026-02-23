@@ -164,7 +164,7 @@ register_value &= ~mask; // clear the 3 bits for pin g
 
 ```c
 #define OUT_GPIO(g) 	*(gpio.addr + ((g)/10)) |=  (1<<(((g)%10)*3))
----
+```
 
 - `1 << ((g % 10) * 3)` sets the first bit for pin `g` in the register, configuring it as output mode.
   - `b | 0 = b`: OR with `0` leaves the bits unchanged.
@@ -209,9 +209,8 @@ register_value |= mask; // set the bits for pin g to the alternate function valu
 GPIO_SET = 1 << 17;
 ```
 
-- `gpio.addr + 7` is the address of the GPIO set register.
+- `gpio.addr + 7` is the address of the **GPIO set register**.
 - `1 << 17` sets the bit for GPIO pin 17, turning it on.
 
 #### GPIO clear
 
-```c
